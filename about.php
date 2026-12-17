@@ -92,6 +92,8 @@
     <h2>Các dự án đã thực hiện</h2>
 
     <p class="empty">
+    Bán vé và quản lý sự kiện.
+
         Hiện tại chưa có dự án cá nhân hoàn chỉnh.
         Phần này sẽ được cập nhật khi có dự án mới.
     </p>
