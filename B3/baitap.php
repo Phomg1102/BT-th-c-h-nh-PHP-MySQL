@@ -1,4 +1,3 @@
-
 <?php
 $errors = [];
 
@@ -18,13 +17,11 @@ function e($value) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // 1. Nhận dữ liệu
     $data['name'] = trim($_POST['name'] ?? '');
     $data['email'] = trim($_POST['email'] ?? '');
     $data['subject'] = trim($_POST['subject'] ?? '');
     $data['content'] = trim($_POST['content'] ?? '');
 
-    // 2. Kiểm tra dữ liệu
     if ($data['name'] === '') {
         $errors['name'] = 'Vui lòng nhập họ tên';
     }
@@ -37,11 +34,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['content'] = 'Vui lòng nhập nội dung';
     }
 
-    // 3. Kiểm tra ảnh upload
     $hasImage = false;
     $imageExtension = '';
 
-    if ($_FILES['avatar']['error'] !== UPLOAD_ERR_NO_FILE) {
+    if (
+    isset($_FILES['avatar']) &&
+    $_FILES['avatar']['error'] !== UPLOAD_ERR_NO_FILE
+) {
 
         if ($_FILES['avatar']['error'] !== UPLOAD_ERR_OK) {
             $errors['avatar'] = 'Lỗi tải ảnh lên';
@@ -69,7 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 4. Nếu không có lỗi thì xử lý
     if (empty($errors)) {
 
         if ($hasImage) {
