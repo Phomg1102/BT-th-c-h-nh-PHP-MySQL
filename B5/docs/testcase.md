@@ -38,4 +38,10 @@ Kết quả mong đợi: Không hiển thị sự kiện phù hợp.
 
 ## Kết quả kiểm thử thực tế
 
-Điền Đạt hoặc Không đạt sau khi chạy từng test case.
+| Test case | Kết quả |
+|---|---|
+| TC01 - Thêm sự kiện hợp lệ | Đạt |
+| TC02 - Thêm sự kiện với tên rỗng | Đạt |
+| TC03 - Thời gian không hợp lệ | Đạt |
+| TC04 - Sửa sự kiện | Đạt |
+| TC05 - Tìm kiếm không tồn tại | Đạt |
